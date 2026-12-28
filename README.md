@@ -1,0 +1,23 @@
+# eowLabs
+REAPER workflow utilities by Electric Owl Works LLC. Source-available proprietary freeware. Free for personal, educational, professional and commercial use. Redistribution, modification and resale of eowLabs-owned material are restricted, subject to LICENSE.txt, third-party licenses and authorized platform terms.
+
+## Utilities
+| Category | Utility | Version |
+| --- | --- | --- |
+| SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.2.0 |
+| CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.0.0 |
+
+Target release date: January 3, 2027. Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
+
+## ReaPack
+After publication, open Extensions > ReaPack > Import repositories and import:
+
+`https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml`
+
+Select the utility and install it. The main action names are stable across releases. Read the utility's manual and accept its license on first launch. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+
+## Support
+See SUPPORT.md. Website: https://electricowlworks.com.
+
+## Release history
+See [CHANGELOG.md](CHANGELOG.md) for each utility's release history.
