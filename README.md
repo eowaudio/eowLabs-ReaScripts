@@ -19,5 +19,7 @@ Select the utility and install it. The main action names are stable across relea
 ## Support
 See SUPPORT.md. Website: https://electricowlworks.com.
 
+If you find eowLabs utilities useful, you can support their continued development by [buying us a coffee](https://buymeacoffee.com/eowaudio). Contributions are entirely optional; the utilities remain free to use.
+
 ## Release history
 See [CHANGELOG.md](CHANGELOG.md) for each utility's release history.

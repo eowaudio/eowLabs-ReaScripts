@@ -22,7 +22,15 @@ ASSETS = {
     "CueStationQR_eowLabs_v1.0.0.zip": (849525, "8da460a0a122cc09c725ea564cdc3262d3ae49e67f15ec5ae82c476b28772034"),
     "SessionPrep_eowLabs_v1.2.0.zip": (575015, "19e574823ba1208dc71972b3d7d475c023f0a81e47e5f35afa8b50a1fcc31ed7"),
 }
-LAUNCH_FILES = {".github/workflows/launch-20270103.yml", "tools/launch_20270103.py"}
+# Only these explicitly approved changes may differ from the immutable release tag.
+# Pin the workflow and both funding-related blobs; the verifier itself is the
+# only entry without a self-referential blob hash.
+APPROVED_CHANGES = {
+    ".github/workflows/launch-20270103.yml": ("added", "dbbd9fc6e97b69fc11ab26dcaad12675df34c73f"),
+    "tools/launch_20270103.py": ("added", None),
+    ".github/FUNDING.yml": ("added", "7d9768ed11e033f116d32fbfe849f9aa980b96a8"),
+    "README.md": ("modified", "caaaaeec6a189c161ae321ac0f90bd3a7ab9eb53"),
+}
 START = datetime(2027, 1, 3, 5, 0, tzinfo=timezone.utc)
 END = datetime(2027, 1, 3, 7, 0, tzinfo=timezone.utc)
 BASE = f"https://api.github.com/repos/{REPO}"
@@ -76,10 +84,15 @@ def verify_stage(token):
     head = api("/git/ref/heads/main", token)["object"]["sha"]
     require(head == os.environ.get("GITHUB_SHA"), "Main changed since workflow started; retry on the current committed workflow")
     delta = api(f"/compare/{COMMIT}...{head}", token)
+    files = delta.get("files", [])
     require(delta.get("status") == "ahead" and
-            {f["filename"] for f in delta.get("files", [])} == LAUNCH_FILES and
-            all(f["status"] == "added" for f in delta["files"]),
-            "Main contains changes beyond the two approved launch automation files")
+            len(files) == len(APPROVED_CHANGES) and
+            {f["filename"] for f in files} == set(APPROVED_CHANGES) and
+            all(f["status"] == APPROVED_CHANGES[f["filename"]][0] and
+                (APPROVED_CHANGES[f["filename"]][1] is None or
+                 f.get("sha") == APPROVED_CHANGES[f["filename"]][1])
+                for f in files),
+            "Main contains changes beyond the approved launch automation and funding configuration")
     release = api(f"/releases/{RELEASE_ID}", token)
     verify_release(release)
     return repo, release
@@ -136,7 +149,7 @@ def main():
     if event == "workflow_dispatch":
         require(repo["visibility"] == "private" and release.get("draft") is True,
                 "Preflight expected private repository and draft release")
-        print("Read-only preflight passed: private repository, approved tag, validated release and matching ZIP assets.")
+        print("Read-only preflight passed: private repository, approved tag, validated funding configuration, validated release and matching ZIP assets.")
         return
     # The authenticated checks above must all pass before either write occurs.
     require(START <= datetime.now(timezone.utc) < END, "Launch window closed during preflight")
