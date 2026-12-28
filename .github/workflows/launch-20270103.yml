@@ -1,0 +1,29 @@
+name: eowLabs public launch — 2027-01-03
+
+on:
+  schedule:
+    # Midnight EST = 05:00 UTC. Retry at five-minute intervals for two hours.
+    - cron: '*/5 5-6 3 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eowlabs-public-launch-20270103
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    if: github.repository == 'eowaudio/eowLabs-ReaScripts' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate readiness or perform scheduled launch
+        env:
+          EOWLABS_LAUNCH_TOKEN: ${{ secrets.EOWLABS_LAUNCH_TOKEN }}
+          EOWLABS_LAUNCH_EVENT: ${{ github.event_name }}
+        run: python3 tools/launch_20270103.py
