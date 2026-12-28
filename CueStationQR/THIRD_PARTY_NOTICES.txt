@@ -1,0 +1,41 @@
+eowLabs — THIRD-PARTY NOTICES
+Electric Owl Works LLC | Release date 20270103
+
+Embedded documentation fonts (both products):
+Lato Regular and Lato Bold, embedded as subsets in the user manual PDFs.
+Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic; Reserved Font Name Lato.
+SIL Open Font License, Version 1.1. Embedding does not change the license of the document.
+https://openfontlicense.org/ofl-faq/
+https://github.com/google/fonts/tree/main/ofl/lato
+
+External dependencies (not bundled):
+REAPER — Cockos Incorporated; separate terms, required host.
+ReaImGui — Christian Fillion, LGPL-3.0-or-later, required extension.
+https://codeberg.org/cfillion/reaimgui
+js_ReaScriptAPI — Julian Sader, MIT, optional extension.
+https://github.com/juliansader/ReaExtensions/blob/master/License.txt
+ReaPack — Christian Fillion, LGPL-3.0-or-later, installation/update tool.
+https://reapack.com
+
+Third-party components remain subject to their own licenses.
+The eowLabs license applies only to eowLabs-owned material.
+
+
+CueStationQR QR encoder (only):
+The fixed QR version 10-M encoding routines in CueStationQR are treated as
+potential adaptations of Project Nayuki's QR Code generator. The specifically
+marked QR encoding block (GF arithmetic through Q.encode) is provided under
+MIT terms, including the eowLabs changes to that block. This does not extend
+MIT terms to the surrounding application, network code, PNG writer or branding.
+Reference: https://github.com/nayuki/QR-Code-generator/blob/master/python/qrcodegen.py
+
+Copyright (c) Project Nayuki. (MIT License)
+https://www.nayuki.io/page/qr-code-generator-library
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Software or the use or other dealings in the Software.
+
+SWS is not required; an optional SWS clipboard API may be used when available.

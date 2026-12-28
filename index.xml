@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Staged index: publish only after approval and creation of the matching tag. -->
+<index version="1" name="eowLabs">
+  <category name="SessionPrep">
+    <reapack name="SessionPrep_eowLabs.lua" type="script" desc="SessionPrep - eowLabs">
+      <version name="1.2.0" author="eowLabs" time="2027-01-03T00:00:00Z">
+        <source main="main" hash="122049dc1f7456da9f21fed4db49808318c830784da495d116bc7e52b0c003113930">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/SessionPrep/SessionPrep_eowLabs.lua</source>
+        <source file="LICENSE.txt" hash="1220bccd9b2d756f3b66c2fef88512e34aa44dc4a842ac0c05a253b640fdd710b840">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/SessionPrep/LICENSE.txt</source>
+        <source file="THIRD_PARTY_NOTICES.txt" hash="12201ef2c0c70698264efb558d9216cb60747b0563814d37b7dfbad357aa3ebc6d13">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/SessionPrep/THIRD_PARTY_NOTICES.txt</source>
+        <changelog>- Initial public release.
+- Integrated media import and existing-track organization.
+- Ordered assignment rules and global presets.
+- Embedded user manual and first-launch license acceptance.
+- ReaPack installation and update support.</changelog>
+      </version>
+    </reapack>
+  </category>
+  <category name="CueStationQR">
+    <reapack name="CueStationQR_eowLabs.lua" type="script" desc="CueStationQR - eowLabs">
+      <version name="1.0.0" author="eowLabs" time="2027-01-03T00:00:00Z">
+        <source main="main" hash="12200f3c5f7259d681ef18900a166196840302bd25630e0fb8a552c11fab00a44422">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/CueStationQR/CueStationQR_eowLabs.lua</source>
+        <source main="main" file="CueStation_Hardware_Outputs_eowLabs_v0.1.0-alpha.3.lua" hash="12200e8b38c012f341f7441b93b5a765b6d1f9e1ec7084afc8589a07fa723997c2a8">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/CueStationQR/CueStation_Hardware_Outputs_eowLabs_v0.1.0-alpha.3.lua</source>
+        <source type="webinterface" file="CueStation_Musician_v0.4.0-alpha.1.html" hash="1220b34b49325eb222d96e4e979a1836617ee04e289461b012adb3e5f3c62281bc24">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/CueStationQR/User%20Pages/CueStation_Musician_v0.4.0-alpha.1.html</source>
+        <source file="LICENSE.txt" hash="1220bccd9b2d756f3b66c2fef88512e34aa44dc4a842ac0c05a253b640fdd710b840">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/CueStationQR/LICENSE.txt</source>
+        <source file="THIRD_PARTY_NOTICES.txt" hash="12204d669c238a16ee9c0bcf038292e45dff037c50949f074f43e2b0997fbe7b7ea5">https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/refs/tags/eowLabs-20270103/CueStationQR/THIRD_PARTY_NOTICES.txt</source>
+        <changelog>- Initial public release.
+- Create and manage multiple musician cue mixes with native REAPER routing.
+- Individual web-based mix control for musicians.
+- QR code generation and network address detection.
+- Global presets and embedded user manual.
+- ReaPack installation and update support.</changelog>
+      </version>
+    </reapack>
+  </category>
+</index>

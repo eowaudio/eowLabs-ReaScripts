@@ -1,0 +1,21 @@
+eowLabs — THIRD-PARTY NOTICES
+Electric Owl Works LLC | Release date 20270103
+
+Embedded documentation fonts (both products):
+Lato Regular and Lato Bold, embedded as subsets in the user manual PDFs.
+Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic; Reserved Font Name Lato.
+SIL Open Font License, Version 1.1. Embedding does not change the license of the document.
+https://openfontlicense.org/ofl-faq/
+https://github.com/google/fonts/tree/main/ofl/lato
+
+External dependencies (not bundled):
+REAPER — Cockos Incorporated; separate terms, required host.
+ReaImGui — Christian Fillion, LGPL-3.0-or-later, required extension.
+https://codeberg.org/cfillion/reaimgui
+js_ReaScriptAPI — Julian Sader, MIT, optional extension.
+https://github.com/juliansader/ReaExtensions/blob/master/License.txt
+ReaPack — Christian Fillion, LGPL-3.0-or-later, installation/update tool.
+https://reapack.com
+
+Third-party components remain subject to their own licenses.
+The eowLabs license applies only to eowLabs-owned material.
