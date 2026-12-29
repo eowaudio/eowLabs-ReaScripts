@@ -7,14 +7,14 @@ REAPER workflow utilities by Electric Owl Works LLC. Source-available proprietar
 | SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.2.0 |
 | CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.0.0 |
 
-Target release date: January 3, 2027. Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
+This repository is maintained as a private archive. No public release is scheduled. Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
 
 ## ReaPack
-After publication, open Extensions > ReaPack > Import repositories and import:
+Public ReaPack distribution is unavailable while this repository is private. The previously prepared repository URL is retained for reference:
 
 `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml`
 
-Select the utility and install it. The main action names are stable across releases. Read the utility's manual and accept its license on first launch. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+If public distribution is ever authorized, open Extensions > ReaPack > Import repositories, import the URL, and install the desired utility. The main action names are stable across releases. Read the utility's manual and accept its license on first launch. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
 
 ## Support
 See SUPPORT.md. Website: https://electricowlworks.com.
