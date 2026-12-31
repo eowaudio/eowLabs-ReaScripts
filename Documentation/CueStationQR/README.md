@@ -1,6 +1,6 @@
-# eowLabs CueStationQR v1.2.0
+# eowLabs CueStationQR v1.2.1
 
-Release date: 2026.12.30.
+Release date: 2026.12.31.
 A utility for creating and managing multiple REAPER headphone cue mixes with individual web-based mix control for each artist.
 
 ## License
@@ -10,7 +10,7 @@ Source-available proprietary freeware. Free for authorized personal and professi
 ## Release contents
 
 - CueStationQR_eowLabs.lua — engineer action, including the complete User Manual.
-- CueStationQR_Hardware_Outputs_eowLabs_v1.2.0.lua — one-shot metadata action used by the musician page.
+- CueStationQR_Hardware_Outputs_eowLabs_v1.2.1.lua — one-shot metadata action used by the musician page.
 - CueStationQR.html — musician page. The deployed filename is CueStationQR.html.
 - CueStationQR_eowLabs_v1.2.0_User_Manual.pdf — identical to the PDF embedded in the Lua action.
 - LICENSE.txt — software license, terms of use and disclaimer.
@@ -30,7 +30,7 @@ For initial testing, use a disposable REAPER project. Confirm all cue outputs, s
 
 ## ReaPack
 
-Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install CueStationQR from the eowLABS/CueStationQR category. ReaPack installs the engineer action, metadata helper, musician page, license, and third-party notices to `Scripts/eowLABS/CueStationQR`.
+Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install CueStationQR from the CueStationQR category. ReaPack installs the engineer action, metadata helper, musician page, license, and third-party notices to `Scripts/eowLABS/CueStationQR`.
 
 ## User Manual
 

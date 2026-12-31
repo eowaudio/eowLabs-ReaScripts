@@ -10,6 +10,11 @@ Release date: December 31, 2026.
 - Embedded user manual and first-launch license acceptance retained.
 - ReaPack installation and update support.
 
+## CueStationQR v1.2.1
+
+- Launch at REAPER startup accepts an exact SessionPrep startup block even when another eowLabs utility has already written its own block first.
+- Engineer script, metadata helper, and musician page share version 1.2.1.
+
 ## CueStationQR v1.2.0
 
 - DeliverEase default palette, color labels, Preferences layout, and shared chrome.
@@ -32,4 +37,4 @@ Import the ReaPack repository URL:
 
 `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml`
 
-Then install the desired utility. See the supplied user manuals, LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+Then install the desired utility. ReaPack installs each utility under `Scripts/eowLABS/` in its own subfolder. See the supplied user manuals, LICENSE.txt and THIRD_PARTY_NOTICES.txt.

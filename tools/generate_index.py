@@ -8,14 +8,14 @@ import re
 import xml.sax.saxutils as xml
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "eowLabs-20261231.1"
-TIME = "2026-12-31T12:00:00Z"
+TAG = "eowLabs-20261231.2"
+TIME = "2026-12-31T11:20:00Z"
 REPO = "eowaudio/eowLabs-ReaScripts"
 # repo_folder, ReaPack category / install path under Scripts, package filename
 PACKAGES = [
-    ("SessionPrep", "eowLABS/SessionPrep", "SessionPrep_eowLabs.lua"),
-    ("CueStationQR", "eowLABS/CueStationQR", "CueStationQR_eowLabs.lua"),
-    ("DeliverEase", "eowLABS/DeliverEase", "DeliverEase_eowLabs.lua"),
+    ("SessionPrep", "SessionPrep", "SessionPrep_eowLabs.lua"),
+    ("CueStationQR", "CueStationQR", "CueStationQR_eowLabs.lua"),
+    ("DeliverEase", "DeliverEase", "DeliverEase_eowLabs.lua"),
 ]
 
 
@@ -114,7 +114,7 @@ def format_attrs(attrs):
 def main():
     lines = [
         '<?xml version="1.0" encoding="utf-8"?>',
-        '<index version="1" name="eowLabs">',
+        '<index version="1" name="eowLABS">',
     ]
     for repo_folder, category, filename in PACKAGES:
         package_path = ROOT / repo_folder / filename

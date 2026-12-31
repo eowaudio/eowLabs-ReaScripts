@@ -1,5 +1,5 @@
 -- @description CueStationQR - eowLabs
--- @version 1.2.0
+-- @version 1.2.1
 -- @author eowLabs
 -- @about
 --   Create and manage multiple native cue buses in the active recording project.
@@ -7,19 +7,18 @@
 --   No SWS, separate web server, virtual loopback, or external audio dependencies.
 --   Test in a disposable project first.
 -- @provides
---   [main=main] CueStationQR_Hardware_Outputs_eowLabs_v1.2.0.lua
+--   [main=main] CueStationQR_Hardware_Outputs_eowLabs_v1.2.1.lua
 --   [nomain] CueStationQR.html
 --   [webinterface] CueStationQR.html
 --   [nomain] LICENSE.txt
 --   [nomain] THIRD_PARTY_NOTICES.txt
 -- @changelog
---   - DeliverEase default palette, color labels, Preferences layout, and shared chrome.
---   - Engineer script, metadata helper, and musician page share version 1.2.0.
---   - Musician page filename is CueStationQR.html.
---   - User Manual revised for the current display defaults and Preferences layout.
---   - ReaPack installation and update support.
+--   - Launch at REAPER startup accepts an exact SessionPrep startup block even when another eowLabs utility has already written its own block first.
+--   - Engineer script, metadata helper, and musician page share version 1.2.1.
 --
 -- Development history:
+--   1.2.1: Launch at REAPER startup accepts an exact SessionPrep startup block
+--   even when another eowLabs utility has already written its own block first.
 --   1.2.0: DeliverEase default palette, color labels, leftover factory-color
 --   migration, top navigation button format, Preferences layout, and shared chrome.
 --   1.1.0: DeliverEase-style shell with numbered stages, Preferences and Help pages.
@@ -34,7 +33,7 @@
 -- eowLabs branding and UI components reused from the author’s SessionPrep.
 
 local r = reaper
-local VERSION = "1.2.0"
+local VERSION = "1.2.1"
 local SECTION = "eowLABS_CueStation"
 local MARKER = "P_EXT:eowLABS_CueStation"
 local MUSICIAN = "P_EXT:eowLABS_CueStation_musician"
@@ -1938,7 +1937,7 @@ if rawget(_G,"CUESTATION_TEST") then return Core end
 -- GUI ------------------------------------------------------------------
 local SCRIPT_TITLE="CueStationQR (eowLabs)"
 local SCRIPT_VERSION=VERSION
-local SCRIPT_DATE="2026.12.30"
+local SCRIPT_DATE="2026.12.31"
 local SCRIPT_EMAIL="labs@electricowlworks.com"
 if not r.ImGui_CreateContext then
   r.ShowMessageBox("CueStationQR requires ReaImGui. Install or update ReaImGui in ReaPack, then run the script again.",SCRIPT_TITLE,0)
@@ -1961,7 +1960,7 @@ end
 local HELPER_FILENAME="CueStationQR_Hardware_Outputs_eowLabs_v"..VERSION..".lua"
 local HELPER_SOURCE=[=[
 -- @description CueStationQR - Hardware outputs, musician names and QR identity (one-shot metadata)
--- @version 1.2.0
+-- @version 1.2.1
 -- @author eowLabs
 -- @about
 --   Written, registered and run by CueStationQR on launch.
@@ -2450,9 +2449,33 @@ local function ensure_startup_entry()
   local function has_managed_marker(text)
     return text:find(STARTUP_BEGIN,1,true) or text:find(STARTUP_END,1,true)
   end
-  -- SessionPrep's startup installer recognizes its own block at the top
-  -- of the file. Leave that block first. Both blocks are scoped and use
-  -- independent ExtState keys. This also allows either tool to be installed first.
+  -- Other eowLabs utilities may place their own managed blocks first.
+  -- Accept an exact SessionPrep v1 or v2 block wherever it sits. Older
+  -- SessionPrep installers still expect their block at the top, so keep it
+  -- first when it is already there.
+  local function marker_count(text,marker)
+    local n,pos=0,1
+    while true do
+      local i=text:find(marker,pos,true)
+      if not i then return n end
+      n,pos=n+1,i+1
+    end
+  end
+  local function exact_block_installed(text,block)
+    if text:find(block,1,true) then return true end
+    return text:find(block:gsub("\n","\r\n"),1,true)~=nil
+  end
+  local sessionprep_begin="-- BEGIN eowLabs.SessionPrep managed startup"
+  local sessionprep_end="-- END eowLabs.SessionPrep managed startup"
+  if body:find(sessionprep_begin,1,true) or body:find(sessionprep_end,1,true) then
+    local v2=exact_block_installed(body,SESSIONPREP_V2_BLOCK)
+    local v1=exact_block_installed(body,SESSIONPREP_V1_BLOCK)
+    if not ((v2 or v1) and not (v1 and v2)
+        and marker_count(body,sessionprep_begin)==1
+        and marker_count(body,sessionprep_end)==1) then
+      return false,"An unrecognized SessionPrep startup entry was found. The startup file was not modified."
+    end
+  end
   local leading=""
   for _,block in ipairs({SESSIONPREP_V2_BLOCK,SESSIONPREP_V1_BLOCK}) do
     local rest=strip_known_prefix(body,block)
@@ -2462,15 +2485,20 @@ local function ensure_startup_entry()
       break
     end
   end
-  if leading=="" and (body:find("-- BEGIN eowLabs.SessionPrep managed startup",1,true)
-      or body:find("-- END eowLabs.SessionPrep managed startup",1,true)) then
-    return false,"An unrecognized SessionPrep startup entry was found. The startup file was not modified."
+  local full=leading..body
+  if exact_block_installed(full,STARTUP_BLOCK)
+      and marker_count(full,STARTUP_BEGIN)==1
+      and marker_count(full,STARTUP_END)==1 then
+    local a,b=full:find(STARTUP_BLOCK,1,true)
+    if not a then
+      a,b=full:find(STARTUP_BLOCK:gsub("\n","\r\n"),1,true)
+    end
+    local rest=full:sub(1,a-1)..full:sub(b+1)
+    if not has_managed_marker(rest) then
+      return true -- Exact CueStation entry already installed.
+    end
   end
-  local current_rest=strip_known_prefix(body,STARTUP_BLOCK)
-  if current_rest and not has_managed_marker(current_rest) then
-    return true -- Exact CueStation entry already installed.
-  end
-  if has_managed_marker(body) then
+  if has_managed_marker(full) then
     return false,"An edited, misplaced or duplicate CueStationQR startup entry was found. The startup file was not modified."
   end
   local entry=STARTUP_BLOCK
@@ -5107,7 +5135,7 @@ local manual={selected=1,chapters={
     {false,[=[Use REAPER’s own Web browser interface and the existing studio LAN.  No separate server is installed.]=]},
     {true,[=[Install and register the components]=]},
     {true,[=[1. Launch CueStationQR once.]=]},
-    {false,[=[Run the CueStationQR engineer action.  On launch it writes CueStationQR_Hardware_Outputs_eowLabs_v1.2.0.lua, registers that helper if needed, and runs it once so the action ID is stored.  The webpage invokes the helper on demand for musician names, physical output labels and QR identity.  The helper is required for QR-linked mixes and is not a resident process.]=]},
+    {false,[=[Run the CueStationQR engineer action.  On launch it writes CueStationQR_Hardware_Outputs_eowLabs_v1.2.1.lua, registers that helper if needed, and runs it once so the action ID is stored.  The webpage invokes the helper on demand for musician names, physical output labels and QR identity.  The helper is required for QR-linked mixes and is not a resident process.]=]},
     {true,[=[2. Configure the native web interface.]=]},
     {false,[=[Open Preferences > Control/OSC/web.  Add a Web browser interface if none exists, or edit the existing one.  Use its chosen HTTP listen port (for example, 8080).  Enable the interface and retain the known-working settings.]=]},
     {true,[=[3. Install the musician HTML in User Pages.]=]},

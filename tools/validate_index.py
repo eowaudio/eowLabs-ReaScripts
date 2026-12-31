@@ -6,14 +6,14 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 index = ET.parse(root / "index.xml").getroot()
-EXPECTED_CATEGORIES = ["eowLABS/SessionPrep", "eowLABS/CueStationQR", "eowLABS/DeliverEase"]
+EXPECTED_CATEGORIES = ["SessionPrep", "CueStationQR", "DeliverEase"]
 REPO_FOLDERS = {
-    "eowLABS/SessionPrep": "SessionPrep",
-    "eowLABS/CueStationQR": "CueStationQR",
-    "eowLABS/DeliverEase": "DeliverEase",
+    "SessionPrep": "SessionPrep",
+    "CueStationQR": "CueStationQR",
+    "DeliverEase": "DeliverEase",
 }
 EXPECTED_PACKAGES = 3
-CURRENT_TAG = "eowLabs-20261231.1"
+CURRENT_TAG = "eowLabs-20261231.2"
 
 
 def require(condition, message):
@@ -54,7 +54,7 @@ def release_notes(text, version):
 
 
 require(index.tag == "index" and index.attrib.get("version") == "1", "invalid index root")
-require(index.attrib.get("name") == "eowLabs", "unexpected repository name")
+require(index.attrib.get("name") == "eowLABS", "unexpected repository name")
 categories = index.findall("category")
 require([c.attrib["name"] for c in categories] == EXPECTED_CATEGORIES, "unexpected category names")
 total_versions = total_sources = matched_current = 0

@@ -1,5 +1,10 @@
 # CueStationQR changelog
 
+## 1.2.1 — 2026-12-31
+
+- Launch at REAPER startup accepts an exact SessionPrep startup block even when another eowLabs utility has already written its own block first.
+- Engineer script, metadata helper, and musician page share version 1.2.1.
+
 ## 1.2.0 — 2026-12-31
 
 - DeliverEase default palette, color labels, Preferences layout, and shared chrome.

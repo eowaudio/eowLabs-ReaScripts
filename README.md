@@ -4,9 +4,9 @@ REAPER workflow utilities by Electric Owl Works LLC. Source-available proprietar
 ## Utilities
 | Category | Utility | Version | Install folder |
 | --- | --- | --- | --- |
-| eowLABS/SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.3.0 | `Scripts/eowLABS/SessionPrep` |
-| eowLABS/CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.2.0 | `Scripts/eowLABS/CueStationQR` |
-| eowLABS/DeliverEase | [DeliverEase](Documentation/DeliverEase/README.md) | 0.3.3 | `Scripts/eowLABS/DeliverEase` |
+| SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.3.0 | `Scripts/eowLABS/SessionPrep` |
+| CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.2.1 | `Scripts/eowLABS/CueStationQR` |
+| DeliverEase | [DeliverEase](Documentation/DeliverEase/README.md) | 0.3.3 | `Scripts/eowLABS/DeliverEase` |
 
 Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
 

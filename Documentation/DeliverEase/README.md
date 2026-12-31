@@ -11,7 +11,7 @@ REAPER 7.x and ReaImGui 0.9 or newer. js_ReaScriptAPI is optional for native fol
 3. Open Help for the operating guide and User Manual. Preview and validate before starting a delivery.
 
 ## ReaPack
-Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install DeliverEase from the eowLABS/DeliverEase category. ReaPack installs the package to `Scripts/eowLABS/DeliverEase`. The package uses a stable filename.
+Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install DeliverEase from the DeliverEase category. ReaPack installs the package to `Scripts/eowLABS/DeliverEase`. The package uses a stable filename.
 
 ## License and support
 Source-available proprietary freeware, free for authorized personal, educational, professional and commercial use. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
