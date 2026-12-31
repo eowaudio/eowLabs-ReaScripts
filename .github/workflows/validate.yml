@@ -1,4 +1,4 @@
-name: Validate ReaPack index
+name: Validate staged ReaPack index
 on: [push, pull_request]
 permissions:
   contents: read
