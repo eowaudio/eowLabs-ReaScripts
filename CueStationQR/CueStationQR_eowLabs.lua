@@ -2166,7 +2166,8 @@ local function install_metadata_helper()
   if not (r.AddRemoveReaScript and r.ReverseNamedCommandLookup and r.GetResourcePath) then
     return false, "This REAPER version cannot register the metadata helper automatically."
   end
-  local dir=r.GetResourcePath().."/Scripts/eowLabs/CueStation"
+  local dir=script_directory()
+  if not dir or dir=="" then dir=r.GetResourcePath().."/Scripts/eowLABS/CueStationQR" end
   if r.RecursiveCreateDirectory then r.RecursiveCreateDirectory(dir,0) end
   local path=dir.."/"..HELPER_FILENAME
   local wrote,err=write_text_file(path, HELPER_SOURCE)

@@ -8,13 +8,14 @@ import re
 import xml.sax.saxutils as xml
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "eowLabs-20261231"
+TAG = "eowLabs-20261231.1"
 TIME = "2026-12-31T12:00:00Z"
 REPO = "eowaudio/eowLabs-ReaScripts"
-CATEGORIES = [
-    ("SessionPrep", "SessionPrep_eowLabs.lua"),
-    ("CueStationQR", "CueStationQR_eowLabs.lua"),
-    ("DeliverEase", "DeliverEase_eowLabs.lua"),
+# repo_folder, ReaPack category / install path under Scripts, package filename
+PACKAGES = [
+    ("SessionPrep", "eowLABS/SessionPrep", "SessionPrep_eowLabs.lua"),
+    ("CueStationQR", "eowLABS/CueStationQR", "CueStationQR_eowLabs.lua"),
+    ("DeliverEase", "eowLABS/DeliverEase", "DeliverEase_eowLabs.lua"),
 ]
 
 
@@ -115,8 +116,8 @@ def main():
         '<?xml version="1.0" encoding="utf-8"?>',
         '<index version="1" name="eowLabs">',
     ]
-    for category, filename in CATEGORIES:
-        package_path = ROOT / category / filename
+    for repo_folder, category, filename in PACKAGES:
+        package_path = ROOT / repo_folder / filename
         text = package_path.read_text(encoding="utf-8")
         comment = extract_comment(text)
         version = extract_header(comment, "version")
@@ -134,13 +135,13 @@ def main():
             "main": "main",
             "hash": sha256_prefixed(package_path),
         }
-        rel = f"{category}/{filename}"
+        rel = f"{repo_folder}/{filename}"
         lines.append(f"        <source{format_attrs(main_attrs)}>{xml.escape(source_url(rel))}</source>")
         for opts, src, dest in parse_provides(comment):
-            provided = ROOT / category / src
+            provided = ROOT / repo_folder / src
             attrs = source_attrs(opts, dest, filename)
             attrs["hash"] = sha256_prefixed(provided)
-            rel = f"{category}/{src}"
+            rel = f"{repo_folder}/{src}"
             lines.append(
                 f"        <source{format_attrs(attrs)}>{xml.escape(source_url(rel))}</source>"
             )

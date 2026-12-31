@@ -21,7 +21,7 @@ Source-available proprietary freeware. Free for authorized personal and professi
 
 Read the User Manual and license before installing. REAPER 7.x (development target 7.86) and a compatible ReaImGui installation with image and docking support are required. ReaPack is recommended for installing ReaImGui; js_ReaScriptAPI is optional for native file browsing and dock restoration.
 
-1. In REAPER, use Options > Show REAPER resource path in explorer/finder. Create the Scripts/eowLabs/CueStationQR folder if needed. Copy the engineer action, metadata helper, and CueStationQR.html there.
+1. In REAPER, use Options > Show REAPER resource path in explorer/finder. Create the Scripts/eowLABS/CueStationQR folder if needed. Copy the engineer action, metadata helper, and CueStationQR.html there.
 2. In the Main Action List, use New action > Load ReaScript to register both Lua files. Run CueStationQR and accept the agreement. Launching CueStationQR writes, registers, and runs the metadata helper.
 3. In Preferences > Control/OSC/web, add or configure REAPER's Web browser interface if needed, using the desired HTTP port. CueStationQR installs CueStationQR.html into the User Pages folder on launch. You can also copy that file there yourself.
 4. Run the main CueStationQR action. Use the in-script manual or the supplied PDF for mix creation, management, presets, QR generation and connection verification.
@@ -30,7 +30,7 @@ For initial testing, use a disposable REAPER project. Confirm all cue outputs, s
 
 ## ReaPack
 
-Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install CueStationQR from the CueStationQR category. The package installs the engineer action, metadata helper, musician page, license, and third-party notices.
+Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install CueStationQR from the eowLABS/CueStationQR category. ReaPack installs the engineer action, metadata helper, musician page, license, and third-party notices to `Scripts/eowLABS/CueStationQR`.
 
 ## User Manual
 

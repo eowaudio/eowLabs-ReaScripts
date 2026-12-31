@@ -6,9 +6,14 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 index = ET.parse(root / "index.xml").getroot()
-EXPECTED_CATEGORIES = ["SessionPrep", "CueStationQR", "DeliverEase"]
+EXPECTED_CATEGORIES = ["eowLABS/SessionPrep", "eowLABS/CueStationQR", "eowLABS/DeliverEase"]
+REPO_FOLDERS = {
+    "eowLABS/SessionPrep": "SessionPrep",
+    "eowLABS/CueStationQR": "CueStationQR",
+    "eowLABS/DeliverEase": "DeliverEase",
+}
 EXPECTED_PACKAGES = 3
-CURRENT_TAG = "eowLabs-20261231"
+CURRENT_TAG = "eowLabs-20261231.1"
 
 
 def require(condition, message):
@@ -56,13 +61,14 @@ total_versions = total_sources = matched_current = 0
 current_owners = set()
 for cat in categories:
     category = cat.attrib["name"]
+    repo_folder = REPO_FOLDERS[category]
     for package in cat.findall("reapack"):
         name = package.attrib["name"]
-        main = root / category / name
+        main = root / repo_folder / name
         text = main.read_text(encoding="utf-8")
         current = extract_header(text, "version")
         header_notes = extract_header(text, "changelog")
-        docs = (root / "Documentation" / category / "CHANGELOG.md").read_text(encoding="utf-8")
+        docs = (root / "Documentation" / repo_folder / "CHANGELOG.md").read_text(encoding="utf-8")
         versions = package.findall("version")
         require(bool(versions), f"{category}: no versions")
         matches = [v for v in versions if v.attrib["name"] == current]
@@ -94,7 +100,7 @@ for cat in categories:
                 tag, rel = path_parts
                 path = Path(rel)
                 require(
-                    not path.is_absolute() and ".." not in path.parts and path.parts[0] == category,
+                    not path.is_absolute() and ".." not in path.parts and path.parts[0] == repo_folder,
                     f"{category}: invalid source path",
                 )
                 checksum = source.attrib.get("hash", "")
