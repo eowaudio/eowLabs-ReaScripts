@@ -1,18 +1,12 @@
--- @description CueStation - Hardware outputs, musician names and QR identity (one-shot metadata)
--- @version 0.1.0-alpha.3
+-- @description CueStationQR - Hardware outputs, musician names and QR identity (one-shot metadata)
+-- @version 1.2.0
 -- @author eowLabs
 -- @noindex
 -- @about
---   Load this main-section ReaScript and run it once to register its action ID.
---   CueStation's musician page invokes it on demand for cue names and
---   hardware output labels and persistent QR cue identity. No defer, no server, no audio changes, no project writes.
---   Manual cue selection does not depend on this diagnostic; QR links require it.
--- Copyright © 2026 Electric Owl Works LLC. All rights reserved in eowLabs-owned material.
--- Source-available proprietary freeware; free for personal, educational, professional and commercial use.
--- Unauthorized modification, redistribution and resale are restricted, subject to applicable law,
--- applicable third-party licenses and authorized platform terms. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
--- https://electricowlworks.com | labs@electricowlworks.com
--- Included in CueStationQR; agreement is in LICENSE.txt and engineer action.
+--   Written, registered and run by CueStationQR on launch.
+--   The musician page invokes this action on demand for cue names,
+--   hardware output labels and persistent QR cue identity.
+--   No defer, no server, no audio changes, no project writes.
 local r = reaper
 local NS = "eowLabs_CueStation_outputs_v1"
 local DIRECT_NS = "eowLabs_CueStation_direct_v1"

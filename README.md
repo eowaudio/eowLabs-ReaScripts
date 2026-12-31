@@ -4,17 +4,18 @@ REAPER workflow utilities by Electric Owl Works LLC. Source-available proprietar
 ## Utilities
 | Category | Utility | Version |
 | --- | --- | --- |
-| SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.2.0 |
-| CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.0.0 |
+| SessionPrep | [SessionPrep](Documentation/SessionPrep/README.md) | 1.3.0 |
+| CueStationQR | [CueStationQR](Documentation/CueStationQR/README.md) | 1.2.0 |
+| DeliverEase | [DeliverEase](Documentation/DeliverEase/README.md) | 0.3.3 |
 
-This repository is maintained as a private archive. No public release is scheduled. Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
+Requires REAPER and ReaImGui. See each utility's manual for dependencies, installation and setup. CueStationQR includes a native hardware-output companion action and a musician web interface.
 
 ## ReaPack
-Public ReaPack distribution is unavailable while this repository is private. The previously prepared repository URL is retained for reference:
+Import this repository URL in ReaPack:
 
 `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml`
 
-If public distribution is ever authorized, open Extensions > ReaPack > Import repositories, import the URL, and install the desired utility. The main action names are stable across releases. Read the utility's manual and accept its license on first launch. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+Open Extensions > ReaPack > Import repositories, import the URL, and install the desired utility. The main action names are stable across releases. Read the utility's manual and accept its license on first launch. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
 
 ## Support
 See SUPPORT.md. Website: https://electricowlworks.com.

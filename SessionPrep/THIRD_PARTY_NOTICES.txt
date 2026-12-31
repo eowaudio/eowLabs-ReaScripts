@@ -1,7 +1,7 @@
 eowLabs — THIRD-PARTY NOTICES
-Electric Owl Works LLC | Release date 20270103
+Electric Owl Works LLC | Release date 20261231
 
-Embedded documentation fonts (both products):
+Embedded documentation fonts:
 Lato Regular and Lato Bold, embedded as subsets in the user manual PDFs.
 Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic; Reserved Font Name Lato.
 SIL Open Font License, Version 1.1. Embedding does not change the license of the document.

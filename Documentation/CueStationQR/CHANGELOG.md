@@ -1,5 +1,13 @@
 # CueStationQR changelog
 
+## 1.2.0 — 2026-12-31
+
+- DeliverEase default palette, color labels, Preferences layout, and shared chrome.
+- Engineer script, metadata helper, and musician page share version 1.2.0.
+- Musician page filename is CueStationQR.html.
+- User Manual revised for the current display defaults and Preferences layout.
+- ReaPack installation and update support.
+
 ## 1.0.0 — 2027-01-03
 
 - Initial public release.

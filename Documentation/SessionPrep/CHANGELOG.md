@@ -1,5 +1,13 @@
 # SessionPrep changelog
 
+## 1.3.0 — 2026-12-31
+
+- DeliverEase-style shell, default palette, top navigation, Preferences layout, and shared chrome.
+- Numbered Import and Organize stages, Assignment Rules page, and sticky Review/Apply retained.
+- Engine, presets, docking, and startup retained.
+- Embedded user manual and first-launch license acceptance retained.
+- ReaPack installation and update support.
+
 ## 1.2.0 — 2027-01-03
 
 - Initial public release.

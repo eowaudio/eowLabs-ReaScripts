@@ -1,6 +1,6 @@
-# SessionPrep — eowLabs v1.2.0
+# SessionPrep — eowLabs v1.3.0
 
-Release date: 20270103. Import audio files and organize tracks into folder destinations for mixing sessions using ordered rules, global presets, preview and reviewed application.
+Release date: 2026.12.31. Import audio files and organize tracks into folder destinations for mixing sessions using ordered rules, global presets, preview and reviewed application.
 
 ## Requirements
 REAPER 7.x, compatible ReaImGui (0.9/0.10 font API support); optional js_ReaScriptAPI for native browsing and dock restoration.
@@ -11,7 +11,7 @@ REAPER 7.x, compatible ReaImGui (0.9/0.10 font API support); optional js_ReaScri
 3. Open the User Manual section for the full chapter reader and formatted PDF. Preview before applying an import or organization plan.
 
 ## ReaPack
-Once the eowLabs repository is published, import its index.xml and install SessionPrep from SessionPrep. The ReaPack package uses a stable filename; disable the old startup action and avoid duplicate registrations when migrating to it. Verify presets and retarget shortcuts.
+Import `https://raw.githubusercontent.com/eowaudio/eowLabs-ReaScripts/main/index.xml` and install SessionPrep from the SessionPrep category. The ReaPack package uses a stable filename. Disable any older startup action and avoid duplicate registrations when migrating. Verify presets and retarget shortcuts.
 
 ## License and support
 Source-available proprietary freeware, free for authorized personal, educational, professional and commercial use. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.

@@ -1,7 +1,7 @@
 eowLabs — THIRD-PARTY NOTICES
-Electric Owl Works LLC | Release date 20270103
+Electric Owl Works LLC | Release date 20261231
 
-Embedded documentation fonts (both products):
+Embedded documentation fonts (eowLabs products):
 Lato Regular and Lato Bold, embedded as subsets in the user manual PDFs.
 Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic; Reserved Font Name Lato.
 SIL Open Font License, Version 1.1. Embedding does not change the license of the document.
@@ -16,6 +16,10 @@ js_ReaScriptAPI — Julian Sader, MIT, optional extension.
 https://github.com/juliansader/ReaExtensions/blob/master/License.txt
 ReaPack — Christian Fillion, LGPL-3.0-or-later, installation/update tool.
 https://reapack.com
+
+Optional external service (not bundled):
+Samply — optional upload destination used only when a DeliverEase job is configured to upload.
+Samply remains subject to its own terms. DeliverEase never stores the Samply API key in JSON logs.
 
 Third-party components remain subject to their own licenses.
 The eowLabs license applies only to eowLabs-owned material.
